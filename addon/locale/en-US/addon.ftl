@@ -1,0 +1,9 @@
+menu-analyze = Analyze full text (use selected mode; prefer existing Markdown)
+menu-export = Export analysis Markdown (Obsidian / local folder)
+analysis-started = Processing “{$title}”
+analysis-complete = Analysis attachment created: {$path}
+analysis-error = Paper analysis failed: {$reason}
+analysis-no-pdf = This item has no usable PDF attachment.
+analysis-config-missing = Enter your DeepSeek API key. MinerU is only required to parse a PDF when no full-text Markdown is available.
+analysis-upload-confirm = Existing full-text Markdown will be sent to DeepSeek. Only items without Markdown will upload a PDF to MinerU first. Continue?
+export-no-analysis = This item has no Literature Bridge Markdown attachment yet.

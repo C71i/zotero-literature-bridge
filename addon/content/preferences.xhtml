@@ -1,0 +1,212 @@
+<linkset>
+  <html:link rel="localization" href="__addonRef__-preferences.ftl" />
+</linkset>
+<groupbox>
+  <label><html:h2 data-l10n-id="prefs-title">文献梳理助手设置</html:h2></label>
+  <html:p id="literaturebridge-installed-version"
+    >版本 / Version：<html:strong>v__buildVersion__</html:strong></html:p
+  >
+  <html:p data-l10n-id="prefs-privacy"
+    >优先读取已有全文 Markdown；仅在没有 Markdown 时将 PDF 上传
+    MinerU。密钥以明文保存在本机 Zotero 首选项中。</html:p
+  >
+  <html:h3>API 与解析</html:h3>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-mineruToken"
+      data-l10n-id="prefs-mineru-token"
+      >MinerU API Token（仅 PDF 解析需要）</html:label
+    >
+    <html:input
+      type="password"
+      id="zotero-prefpane-__addonRef__-mineruToken"
+      preference="mineruToken"
+    />
+  </hbox>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-deepseekApiKey"
+      data-l10n-id="prefs-deepseek-key"
+      >DeepSeek API Key</html:label
+    >
+    <html:input
+      type="password"
+      id="zotero-prefpane-__addonRef__-deepseekApiKey"
+      preference="deepseekApiKey"
+    />
+  </hbox>
+  <checkbox
+    id="zotero-prefpane-__addonRef__-mineruOCR"
+    preference="mineruOCR"
+    data-l10n-id="prefs-mineru-ocr"
+    label="对扫描版 PDF 启用 OCR（速度较慢）"
+  />
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-deepseekModel"
+      data-l10n-id="prefs-deepseek-model"
+      >DeepSeek 模型</html:label
+    >
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-deepseekModel"
+      preference="deepseekModel"
+    />
+  </hbox>
+  <html:h3>笔记呈现</html:h3>
+  <hbox align="center">
+    <html:label for="zotero-prefpane-__addonRef__-analysisProfile"
+      >全文分析默认用途</html:label
+    >
+    <html:select
+      id="zotero-prefpane-__addonRef__-analysisProfile"
+      preference="analysisProfile"
+    >
+      <html:option value="concepts"
+        >概念素材（推荐，与 AI-Butler 分工）</html:option
+      >
+      <html:option value="combined">综合快读（旧版格式）</html:option>
+    </html:select>
+  </hbox>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-analysisDetailMode"
+      data-l10n-id="prefs-analysis-detail"
+      >分析输出详略</html:label
+    >
+    <html:select
+      id="zotero-prefpane-__addonRef__-analysisDetailMode"
+      preference="analysisDetailMode"
+    >
+      <html:option value="compact" data-l10n-id="prefs-analysis-compact"
+        >精简（推荐，节省 token）</html:option
+      >
+      <html:option value="expanded" data-l10n-id="prefs-analysis-expanded"
+        >扩展（保留更多证据细节）</html:option
+      >
+    </html:select>
+  </hbox>
+  <html:p data-l10n-id="prefs-setup-note"
+    >默认只提取可跨论文复用的概念素材，不重复 AI-Butler
+    的背景、方法细节与结论总结；“综合快读”保留旧版格式。下列开关只影响“全文分析”，不影响明确选择的单项分析。</html:p
+  >
+  <checkbox
+    id="zotero-prefpane-__addonRef__-includeDefinitions"
+    preference="includeDefinitions"
+    label="呈现原文明确界定的概念与定义（概念素材模式）"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-includeIntroduction"
+    preference="includeIntroduction"
+    data-l10n-id="prefs-include-introduction"
+    label="呈现引言逻辑（仅综合快读模式）"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-includeCitations"
+    preference="includeCitations"
+    data-l10n-id="prefs-include-citations"
+    label="呈现可回查的被引观点、理论与数据"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-includeMethodNames"
+    preference="includeMethodNames"
+    data-l10n-id="prefs-include-methods"
+    label="呈现范式、测量、任务与统计方法名称"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-includePhysiology"
+    preference="includePhysiology"
+    data-l10n-id="prefs-include-physiology"
+    label="呈现与研究核心相关的生理内容"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-includeLimitations"
+    preference="includeLimitations"
+    data-l10n-id="prefs-include-limitations"
+    label="呈现作者明确指出的局限（仅综合快读模式）"
+  />
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-citationLimit"
+      data-l10n-id="prefs-citation-limit"
+      >最多保留几条被引观点</html:label
+    >
+    <html:select
+      id="zotero-prefpane-__addonRef__-citationLimit"
+      preference="citationLimit"
+    >
+      <html:option value="3">3 条</html:option>
+      <html:option value="5">5 条（推荐）</html:option>
+      <html:option value="8">8 条</html:option>
+      <html:option value="custom">自定义</html:option>
+      <html:option value="unlimited">不设数量上限</html:option>
+    </html:select>
+  </hbox>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-citationCustomLimit"
+      data-l10n-id="prefs-citation-custom"
+      >自定义条数（选“自定义”时生效）</html:label
+    >
+    <html:input
+      id="zotero-prefpane-__addonRef__-citationCustomLimit"
+      type="number"
+      min="1"
+      max="9999"
+      step="1"
+      preference="citationCustomLimit"
+      style="width: 90px"
+    />
+  </hbox>
+  <html:p
+    >“不设数量上限”仅取消插件的条数截断；模型仍可能漏掉文献引用，长片段也可能因输出长度限制被拆分。</html:p
+  >
+  <html:p
+    >关闭某项后，全文分析请求不会提取该项，最终 Markdown
+    也不会出现对应栏目；保留其他核心结果。</html:p
+  >
+  <html:h3>导出与日志</html:h3>
+  <checkbox
+    id="zotero-prefpane-__addonRef__-rememberExportDirectory"
+    preference="rememberExportDirectory"
+    data-l10n-id="prefs-remember-export"
+    label="记住上次成功导出的文件夹（如 Obsidian 库目录）"
+  />
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-lastExportDirectory"
+      data-l10n-id="prefs-export-directory"
+      >已记住的导出文件夹</html:label
+    >
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-lastExportDirectory"
+      preference="lastExportDirectory"
+      style="flex: 1; min-width: 260px"
+    />
+  </hbox>
+  <html:p data-l10n-id="prefs-export-note"
+    >首次导出时选择目标文件夹，成功保存后自动记住；下次仍可修改或清空路径。</html:p
+  >
+  <checkbox
+    preference="errorLoggingEnabled"
+    data-l10n-id="prefs-error-logging"
+    label="失败后自动保存脱敏错误日志"
+  />
+  <hbox align="center">
+    <html:label
+      for="literaturebridge-log-directory"
+      data-l10n-id="prefs-log-directory"
+      >错误日志目录</html:label
+    >
+    <html:input
+      id="literaturebridge-log-directory"
+      type="text"
+      preference="errorLogDirectory"
+      style="flex: 1; min-width: 260px"
+    />
+  </hbox>
+  <html:p data-l10n-id="prefs-log-note"
+    >仅在设置目录后写入脱敏日志，不记录密钥或论文正文。</html:p
+  >
+</groupbox>

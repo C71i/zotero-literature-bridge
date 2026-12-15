@@ -1,0 +1,9 @@
+menu-analyze = 全文分析（按设置模式，优先已有 Markdown）
+menu-export = 导出分析 Markdown（Obsidian / 本地文件夹）
+analysis-started = 正在处理“{$title}”
+analysis-complete = 已生成分析附件：{$path}
+analysis-error = 文献分析失败：{$reason}
+analysis-no-pdf = 该条目没有可用的 PDF 附件。
+analysis-config-missing = 请先填写 DeepSeek API Key。仅在没有全文 Markdown、需要解析 PDF 时才需要 MinerU Token。
+analysis-upload-confirm = 优先将已有全文 Markdown 发送给 DeepSeek；没有 Markdown 时才上传 PDF 到 MinerU 解析。继续吗？
+export-no-analysis = 该条目尚无文献分析 Markdown 附件。

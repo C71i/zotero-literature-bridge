@@ -26,11 +26,11 @@ export function normalizeAiApiUrl(input: string): string {
   url.hash = "";
   const path = url.pathname.replace(/\/+$/, "");
   if (!/\/chat\/completions$/i.test(path)) {
-    url.pathname =
-      path ||
-      (url.hostname.toLowerCase() === "api.deepseek.com"
+    url.pathname = path
+      ? `${path}/chat/completions`
+      : url.hostname.toLowerCase() === "api.deepseek.com"
         ? "/chat/completions"
-        : "/v1/chat/completions");
+        : "/v1/chat/completions";
   }
   return url.toString();
 }
@@ -54,6 +54,15 @@ export function getAiApiKey(): string {
 
 export function getAiModel(): string {
   return (getPref("deepseekModel") || DEFAULT_AI_MODEL).trim() || DEFAULT_AI_MODEL;
+}
+
+export function getAiReasoningEffort(): string {
+  const value = String(getPref("apiReasoningEffort") || "none")
+    .trim()
+    .toLowerCase();
+  return ["none", "auto", "low", "medium", "high"].includes(value)
+    ? value
+    : "none";
 }
 
 /** DeepSeek needs a key; local/open compatible endpoints may be keyless. */

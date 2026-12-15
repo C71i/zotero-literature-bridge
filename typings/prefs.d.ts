@@ -10,6 +10,7 @@ declare namespace _ZoteroTypes {
       "mineruToken": string;
       "mineruOCR": boolean;
       "apiBaseUrl": string;
+      "apiReasoningEffort": string;
       "deepseekApiKey": string;
       "deepseekModel": string;
       "analysisDetailMode": string;

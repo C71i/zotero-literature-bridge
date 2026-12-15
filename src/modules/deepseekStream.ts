@@ -4,6 +4,7 @@ import {
   getAiApiKey,
   getAiEndpoint,
   getAiModel,
+  getAiReasoningEffort,
   isOfficialDeepSeek,
 } from "./aiApi";
 import { DiagnosticLog, errorCode } from "./errorLog";
@@ -339,6 +340,8 @@ export async function streamCompletion(
     if (!isOfficialDeepSeek(endpoint)) {
       delete payload.thinking;
       delete payload.response_format;
+      const effort = getAiReasoningEffort();
+      if (effort !== "auto") payload.reasoning_effort = effort;
     }
     const headers: Record<string, string> = {
       "Content-Type": "application/json",

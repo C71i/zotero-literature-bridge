@@ -81,6 +81,27 @@
     兼容接口按通用 Chat Completions 协议调用。本地无需鉴权的接口可将 API Key
     留空，模型需返回最终文本内容。</html:p
   >
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-apiReasoningEffort"
+      data-l10n-id="prefs-api-reasoning"
+      >兼容接口推理强度</html:label
+    >
+    <html:select
+      id="zotero-prefpane-__addonRef__-apiReasoningEffort"
+      preference="apiReasoningEffort"
+    >
+      <html:option value="none">关闭推理（none，推荐）</html:option>
+      <html:option value="auto">不指定（使用服务端默认）</html:option>
+      <html:option value="low">low</html:option>
+      <html:option value="medium">medium</html:option>
+      <html:option value="high">high</html:option>
+    </html:select>
+  </hbox>
+  <html:p data-l10n-id="prefs-api-reasoning-note"
+    >仅对非 DeepSeek 官方接口生效。关闭推理会发送
+    reasoning_effort: none；若服务商不支持该参数或模型仍需要推理，请改为“不指定”或调整模型。</html:p
+  >
   <html:h3>笔记呈现</html:h3>
   <hbox align="center">
     <html:label for="zotero-prefpane-__addonRef__-analysisProfile"

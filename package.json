@@ -1,7 +1,7 @@
 {
   "name": "zotero-literature-bridge",
   "type": "module",
-  "version": "2.11.0",
+  "version": "2.11.1",
   "description": "用 MinerU 解析论文，并通过 DeepSeek 或其他 OpenAI 兼容 AI 接口分析、翻译并生成 Zotero Markdown 附件。",
   "config": {
     "addonName": "文献梳理助手",

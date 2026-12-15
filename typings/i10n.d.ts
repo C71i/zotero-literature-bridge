@@ -18,6 +18,8 @@ export type FluentMessageId =
   | 'prefs-api-base-url'
   | 'prefs-api-compat-note'
   | 'prefs-api-note'
+  | 'prefs-api-reasoning'
+  | 'prefs-api-reasoning-note'
   | 'prefs-citation-custom'
   | 'prefs-citation-limit'
   | 'prefs-deepseek-key'

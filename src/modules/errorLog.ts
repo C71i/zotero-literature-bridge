@@ -40,7 +40,7 @@ export class DiagnosticLog {
     // Never store a UI message: it can contain paper titles, paths or quotations.
     if (/保存/.test(message)) this.stage = "save_attachment";
     else if (/MinerU/.test(message)) this.stage = "mineru";
-    else if (/DeepSeek|当前片段|正文块/.test(message)) this.stage = "deepseek";
+    else if (/DeepSeek|AI|当前片段|正文块/.test(message)) this.stage = "deepseek";
     else if (/读取/.test(message)) this.stage = "read_markdown";
     else if (/合并|核对/.test(message)) this.stage = "merge_verify";
   }

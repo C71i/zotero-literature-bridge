@@ -14,7 +14,8 @@ import { createZToolkit } from "./utils/ztoolkit";
 import { getProgressPanel, disposeProgress } from "./modules/analysisProgress";
 import { version } from "../package.json";
 import { scopeLabels, type AnalysisScope } from "./modules/analysisWorkflow";
-import { RequestControl, testDeepSeek } from "./modules/deepseekStream";
+import { RequestControl, testAiConnection } from "./modules/deepseekStream";
+import { assertAiConfiguration } from "./modules/aiApi";
 import { customizeInstalledPackage } from "./modules/customizePackage";
 import {
   DiagnosticLog,
@@ -27,7 +28,6 @@ import {
   uninstallLibraryChrome,
 } from "./modules/libraryChrome";
 import { chooseTranslationFolder, translateAttachment } from "./modules/markdownTranslation";
-import { getPref } from "./utils/prefs";
 
 let analysisRunning = false;
 let activeControl: RequestControl | undefined;
@@ -118,7 +118,7 @@ async function onMainWindowLoad(win: _ZoteroTypes.MainWindow) {
       {
         tag: "menu",
         id: "zotero-literaturebridge-translate",
-        label: "翻译全文 Markdown（DeepSeek）",
+        label: "翻译全文 Markdown（AI）",
         children: [
           { tag: "menuitem", label: "译文保存到原文件夹", commandListener: () => runTranslation(false) },
           { tag: "menuitem", label: "译文保存到指定文件夹", commandListener: () => runTranslation(true) },
@@ -134,7 +134,7 @@ async function onMainWindowLoad(win: _ZoteroTypes.MainWindow) {
       {
         tag: "menuitem",
         id: "zotero-literaturebridge-test",
-        label: "测试 DeepSeek 连接（短请求）",
+        label: "测试 AI 接口连接（短请求）",
         commandListener: () => runConnectionTest(),
       },
       {
@@ -187,10 +187,10 @@ async function runAnalysis(scope: AnalysisScope = "all", fresh = false) {
     const pdfCount = sources.length - markdownCount;
     const confirmation = [
       markdownCount
-        ? `${markdownCount} 篇将直接读取已有 Markdown 并发送给 DeepSeek，不调用 MinerU。`
+        ? `${markdownCount} 篇将直接读取已有 Markdown 并发送给当前 AI 接口，不调用 MinerU。`
         : "",
       pdfCount
-        ? `${pdfCount} 篇没有全文 Markdown，将把 PDF 上传到 MinerU 解析，再发送给 DeepSeek。`
+        ? `${pdfCount} 篇没有全文 Markdown，将把 PDF 上传到 MinerU 解析，再发送给当前 AI 接口。`
         : "",
       `任务：${scopeLabels[scope]}。${fresh ? "重新请求所选模块，不复用缓存。" : "匹配原文、模板和模型时复用已完成片段。"}`,
       "断点缓存保存在本机 Zotero 数据目录 literature-bridge-cache，包含论文片段分析结果、不含 API 密钥。旧笔记保留；本次结果保存为新 Markdown 子附件。继续吗？",
@@ -207,7 +207,7 @@ async function runAnalysis(scope: AnalysisScope = "all", fresh = false) {
       progress.setCancel(() => {
         activeControl?.cancel();
         progress.update(
-          "已请求停止；DeepSeek 连接将中止，其他阶段将在返回后停止。",
+          "已请求停止；AI 连接将中止，其他阶段将在返回后停止。",
         );
       });
       try {
@@ -264,11 +264,11 @@ async function runConnectionTest() {
   activeControl.diagnostics = new DiagnosticLog("connection_test");
   activeControl.diagnostics.stage = "deepseek";
   progress.show();
-  progress.begin("DeepSeek 短请求测试", 1, 1);
+  progress.begin("AI 接口短请求测试", 1, 1);
   progress.setCancel(() => activeControl?.cancel());
   try {
     progress.finish(
-      await testDeepSeek(
+      await testAiConnection(
         (message) => progress.update(`当前片段：${message}`),
         activeControl,
       ),
@@ -375,8 +375,8 @@ async function runTranslation(chooseFolder: boolean) {
   } catch (error) { win.alert(String(error)); return; }
   const directory = chooseFolder ? await chooseTranslationFolder() : null;
   if (chooseFolder && !directory) return;
-  if (!getPref("deepseekApiKey").trim()) { win.alert("请先在设置中填写 DeepSeek API Key。"); return; }
-  if (!win.confirm(`将按顺序翻译 ${targets.length} 篇全文 Markdown 为简体中文，使用当前 DeepSeek 模型，可能产生较多 API 用量。${directory ? `\n译文保存到：${directory.path}\n注意：原文中的相对图片链接在新目录可能失效。` : "\n译文分别保存到原 Markdown 所在文件夹。"}\n仅在全部片段完成后写入新文件，不覆盖原文；不会调用 MinerU。继续吗？`)) return;
+  try { assertAiConfiguration(); } catch (error) { win.alert(String(error)); return; }
+  if (!win.confirm(`将按顺序翻译 ${targets.length} 篇全文 Markdown 为简体中文，使用当前 AI 模型，可能产生较多 API 用量。${directory ? `\n译文保存到：${directory.path}\n注意：原文中的相对图片链接在新目录可能失效。` : "\n译文分别保存到原 Markdown 所在文件夹。"}\n仅在全部片段完成后写入新文件，不覆盖原文；不会调用 MinerU。继续吗？`)) return;
   analysisRunning = true;
   activeControl = new RequestControl();
   progress.show();

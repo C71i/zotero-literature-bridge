@@ -242,7 +242,7 @@ export async function runConciseAnalysis(
         report(`复用已完成正文块 ${partIndex + 1}/${totalParts}，不重复请求……`);
       } else {
         report(
-          `发送正文块 ${partIndex + 1}/${totalParts}（请求 ${++requests}），等待 DeepSeek 返回……`,
+          `发送正文块 ${partIndex + 1}/${totalParts}（请求 ${++requests}），等待 AI 返回……`,
         );
         result = await ask(input);
         await options.store?.put(input, result);

@@ -1,6 +1,7 @@
 import { unzipSync, strFromU8 } from "fflate";
 import { getPref } from "../utils/prefs";
 import { streamCompletion, RequestControl } from "./deepseekStream";
+import { assertAiConfiguration, getAiModel } from "./aiApi";
 import { exportDirectory, saveExport } from "./exportDestination";
 import { getString } from "../utils/locale";
 import { uploadMinerUPDF } from "./mineruUpload";
@@ -232,7 +233,8 @@ async function analyzeWithDeepSeek(
     zoteroURI: `zotero://select/library/items/${item.key}`,
   };
   let chunkLabel = "";
-  const model = getPref("deepseekModel").trim() || "deepseek-flash";
+  const model = getAiModel();
+  const endpoint = assertAiConfiguration();
   const options = contentOptions();
   const profile =
     scope === "all"
@@ -266,13 +268,14 @@ async function analyzeWithDeepSeek(
     `\n本次仅输出这些字段：${fields.join(",")}。其他字段不生成。${fields.includes("cited_views") ? (options.citationLimit === null ? "cited_views 不设全篇数量上限，但只选有独立查阅价值且可核验的引用。" : `cited_views 全篇最多精选 ${options.citationLimit} 条。`) : ""}不要为关闭的栏目额外生成内容。`;
   const signature = Zotero.Utilities.Internal.md5(
     JSON.stringify([
-      "workflow-2.9.0",
+      "workflow-2.11.0",
       fullText,
       metadata,
       model,
       prompt,
       3072,
       0.1,
+      endpoint,
     ]),
   );
   const store = await openChunkStore(
@@ -304,7 +307,7 @@ async function analyzeWithDeepSeek(
     (message) => {
       control.check();
       if (message.startsWith("发送正文块"))
-        chunkLabel = message.replace(/，等待 DeepSeek 返回……$/, "");
+        chunkLabel = message.replace(/，等待 AI 返回……$/, "");
       report(message);
     },
     {
@@ -625,8 +628,7 @@ export async function analyzeSource(
   fresh = false,
 ) {
   control.check();
-  if (!getPref("deepseekApiKey").trim())
-    throw new Error("请先在文献梳理助手设置中填写 DeepSeek API Key。");
+  assertAiConfiguration();
   const item = source.parent;
   let text: string;
   if (source.kind === "markdown") {
@@ -649,7 +651,7 @@ export async function analyzeSource(
   }
   if (!text.trim()) throw new Error("MinerU 返回了空的 Markdown。");
   control.check();
-  report("准备发送 DeepSeek，单次首段有效正文等待上限 180 秒……");
+  report("准备发送 AI 请求，单次首段有效正文等待上限 180 秒……");
   const { metadata, analysis, profile } = await analyzeWithDeepSeek(
     item,
     text,

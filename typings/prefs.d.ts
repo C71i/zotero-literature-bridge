@@ -9,6 +9,7 @@ declare namespace _ZoteroTypes {
     PluginPrefsMap: {
       "mineruToken": string;
       "mineruOCR": boolean;
+      "apiBaseUrl": string;
       "deepseekApiKey": string;
       "deepseekModel": string;
       "analysisDetailMode": string;

@@ -1,4 +1,4 @@
-import { getPref } from "../utils/prefs";
+import { getAiModel } from "./aiApi";
 import { resolveAnalysisSource, readMarkdownSource } from "./analysisSource";
 import { RequestControl, streamCompletion } from "./deepseekStream";
 
@@ -177,7 +177,7 @@ export async function translateMarkdown(
   const lines = prepareTranslationLines(markdown);
   const chunks = translationChunks(lines);
   if (!chunks.length) throw new Error("Markdown 没有可翻译的正文。");
-  const model = getPref("deepseekModel").trim() || "deepseek-flash";
+  const model = getAiModel();
 
   async function translateChunk(chunk: number[], index: number, depth = 0): Promise<void> {
     control.check();

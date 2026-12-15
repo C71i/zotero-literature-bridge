@@ -8,9 +8,29 @@
   >
   <html:p data-l10n-id="prefs-privacy"
     >优先读取已有全文 Markdown；仅在没有 Markdown 时将 PDF 上传
-    MinerU。密钥以明文保存在本机 Zotero 首选项中。</html:p
+    MinerU。论文文本会发送到下方配置的 AI 接口；密钥以明文保存在本机
+    Zotero 首选项中。</html:p
   >
   <html:h3>API 与解析</html:h3>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-apiBaseUrl"
+      data-l10n-id="prefs-api-base-url"
+      >API 请求地址（OpenAI 兼容）</html:label
+    >
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-apiBaseUrl"
+      preference="apiBaseUrl"
+      placeholder="https://your-api-endpoint.com/v1"
+      style="flex: 1; min-width: 320px"
+    />
+  </hbox>
+  <html:p data-l10n-id="prefs-api-note"
+    >支持 DeepSeek 及 OpenAI 兼容的 Chat Completions 接口。可填写基础地址（例如
+    https://your-api-endpoint.com/v1），也可填写完整的
+    .../chat/completions 地址。</html:p
+  >
   <hbox align="center">
     <html:label
       for="zotero-prefpane-__addonRef__-mineruToken"
@@ -27,12 +47,13 @@
     <html:label
       for="zotero-prefpane-__addonRef__-deepseekApiKey"
       data-l10n-id="prefs-deepseek-key"
-      >DeepSeek API Key</html:label
+      >AI API Key</html:label
     >
     <html:input
       type="password"
       id="zotero-prefpane-__addonRef__-deepseekApiKey"
       preference="deepseekApiKey"
+      style="flex: 1; min-width: 320px"
     />
   </hbox>
   <checkbox
@@ -45,14 +66,21 @@
     <html:label
       for="zotero-prefpane-__addonRef__-deepseekModel"
       data-l10n-id="prefs-deepseek-model"
-      >DeepSeek 模型</html:label
+      >模型名称</html:label
     >
     <html:input
       type="text"
       id="zotero-prefpane-__addonRef__-deepseekModel"
       preference="deepseekModel"
+      placeholder="例如 deepseek-flash、gpt-4o-mini"
+      style="flex: 1; min-width: 320px"
     />
   </hbox>
+  <html:p data-l10n-id="prefs-api-compat-note"
+    >DeepSeek 官方接口会自动使用其专用参数；其他 OpenAI
+    兼容接口按通用 Chat Completions 协议调用。本地无需鉴权的接口可将 API Key
+    留空，模型需返回最终文本内容。</html:p
+  >
   <html:h3>笔记呈现</html:h3>
   <hbox align="center">
     <html:label for="zotero-prefpane-__addonRef__-analysisProfile"

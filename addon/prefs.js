@@ -1,5 +1,6 @@
 pref("mineruToken", "");
 pref("mineruOCR", false);
+pref("apiBaseUrl", "https://api.deepseek.com/chat/completions");
 pref("deepseekApiKey", "");
 pref("deepseekModel", "deepseek-flash");
 pref("analysisDetailMode", "compact");
